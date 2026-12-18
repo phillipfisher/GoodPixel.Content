@@ -1,0 +1,8 @@
+# Keep changes to publication governance under owner review.
+# Configure branch protection separately if additional reviewers are available.
+/.github/ @phillipfisher
+/AGENTS.md @phillipfisher
+/.agents/ @phillipfisher
+/categories.json @phillipfisher
+/withdrawn.json @phillipfisher
+/LICENSE @phillipfisher

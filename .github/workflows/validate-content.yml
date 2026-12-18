@@ -1,0 +1,128 @@
+# Validation from the actual GoodPixel generator at a fixed, reviewed revision.
+name: Validate content
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: 'true'
+  DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+  GENERATOR_REPOSITORY: phillipfisher/GoodPixel
+  GENERATOR_REF: 2cc5b0839a493dd1440952bd6bc9000785233b72
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out content
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: content
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out pinned generator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: ${{ env.GENERATOR_REPOSITORY }}
+          ref: ${{ env.GENERATOR_REF }}
+          path: generator
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          global-json-file: generator/global.json
+
+      - name: Build goodpixel CLI
+        working-directory: generator
+        run: dotnet build src/GoodPixel.Generator.Cli -c Release -o "$RUNNER_TEMP/goodpixel"
+
+      - name: Validate content repository
+        id: check
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          # Never read user-supplied ref text as shell code.
+          BASE=""
+          if [[ "$EVENT_NAME" == "pull_request" || "$EVENT_NAME" == "push" ]]; then
+            if [[ "$EVENT_BASE" != "0000000000000000000000000000000000000000" ]]; then
+              [[ "$EVENT_BASE" =~ ^[a-f0-9]{40}$ ]]
+              git -C content cat-file -e "$EVENT_BASE^{commit}"
+              git -C content merge-base --is-ancestor "$EVENT_BASE" HEAD
+              BASE="$EVENT_BASE"
+            fi
+          fi
+          for f in categories.json withdrawn.json; do
+            test -f "content/$f"
+            test ! -L "content/$f"
+          done
+          args=(check-content content --json --non-interactive)
+          if [[ -n "$BASE" ]]; then args+=(--base "$BASE"); fi
+          set +e
+          dotnet "$RUNNER_TEMP/goodpixel/goodpixel.dll" "${args[@]}" > report.json
+          code=$?
+          set -e
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          try:
+              report = json.loads(Path("report.json").read_text())
+              result = report.get("result") or {}
+              print("## Content validation")
+              print(f"- Passed: {report.get('success') is True}")
+              print(f"- Packages: {result.get('packages', 'unknown')}")
+              print(f"- Added: {len(result.get('added') or [])}")
+              print(f"- Withdrawal entries: {result.get('withdrawalEntries', 'unknown')}")
+              print(f"- Warnings: {len(report.get('warnings') or [])}")
+              print(f"- Errors: {len(report.get('errors') or [])}")
+              print("See the content-review artifact for diagnostics and previews.")
+          except (OSError, ValueError, TypeError):
+              print("Validator did not produce a readable report; inspect the job logs.")
+          PY
+          exit "$code"
+
+      - name: Render added puzzle previews (PR)
+        if: ${{ success() && github.event_name == 'pull_request' }}
+        shell: bash
+        env:
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$EVENT_BASE" =~ ^[a-f0-9]{40}$ ]]
+          mkdir -p previews
+          git -C content diff --name-only --diff-filter=A -z "$EVENT_BASE...HEAD" -- puzzles > "$RUNNER_TEMP/added-puzzles"
+          while IFS= read -r -d '' f; do
+            case "$f" in *.goodpixel) ;; *) continue ;; esac
+            base="$(basename "$f" .goodpixel)"
+            dotnet "$RUNNER_TEMP/goodpixel/goodpixel.dll" preview "content/$f" -o "previews/$base.solution.png" --legend "previews/$base.legend.png" -q
+            dotnet "$RUNNER_TEMP/goodpixel/goodpixel.dll" preview "content/$f" --variant numbered -o "previews/$base.numbered.png" -q
+            test -s "previews/$base.solution.png"
+            test -s "previews/$base.numbered.png"
+          done < "$RUNNER_TEMP/added-puzzles"
+
+      - name: Upload review report and previews
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: content-review
+          path: |
+            report.json
+            previews/
+          if-no-files-found: ignore
+          retention-days: 14

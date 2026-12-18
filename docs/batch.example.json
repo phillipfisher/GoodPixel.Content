@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "defaults": {
+    "mode": "pixel-art",
+    "fit": "contain",
+    "dither": "none"
+  },
+  "puzzles": [
+    {
+      "source": "art/sunflower.png",
+      "name": "Sunflower",
+      "category": "Nature",
+      "tags": [
+        "flower",
+        "summer"
+      ],
+      "difficulty": "beginner",
+      "notes": "EXAMPLE ONLY: replace with actual original artwork and provenance before running."
+    },
+    {
+      "source": "art/mountain-lake.png",
+      "name": "Mountain Lake at Dawn",
+      "category": "Places",
+      "tags": [
+        "mountains",
+        "lake",
+        "sunrise"
+      ],
+      "difficulty": "expert",
+      "notes": "EXAMPLE ONLY: replace with actual original artwork and provenance before running."
+    }
+  ]
+}

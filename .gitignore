@@ -1,0 +1,14 @@
+# Local-only artwork and generation outputs (keep outside the official puzzle tree)
+.artwork/
+.work/
+art/
+staged/
+review/
+previews/
+reports/
+generator/
+tools/
+*.receipts.json
+*.tmp
+.DS_Store
+Thumbs.db
