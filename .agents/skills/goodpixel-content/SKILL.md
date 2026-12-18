@@ -13,6 +13,7 @@ Follow the repository root AGENTS.md. Read docs/CONTENT-STANDARDS.md, docs/DOT-W
 4. Fix or drop weak/invalid candidates. Resolve warnings, avoid repeats, review category/tag spelling and actual computed difficulty; do not force more colors to match a preset.
 5. Stage dry-run then stage into a clean local checkout. Run full `check-content` and compare exact resulting paths. Keep source art/reports/receipts outside the publication path.
 6. If owner authorizes a draft PR and authentication is available, use `goodpixel submit` dry-run then submit with real provenance in the PR body. Never merge. Otherwise return staged candidate files/review report and say no PR was opened.
-7. Report real counts, errors/warnings and PR URL/CI status only if verified. No claims of publication until approved merge.
+7. Verify the `Publish inline review` workflow posted a complete clickable solution gallery in the PR conversation (or check the newer CLI native attachment gallery). The publisher is automatic for content-only same-repository PRs, uses only package-derived PNGs, and never alters main. Do not commit review images; if publish fails, give the workflow URL and report the blocker.
+8. Report real counts, errors/warnings and PR URL/CI status only if verified. No claims of publication until approved merge.
 
 The detailed workflow and one-time Dot prompt are in docs/DOT-WORKFLOW.md. This is a repository-local skill, not a hosted MCP service.

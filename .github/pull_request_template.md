@@ -17,4 +17,5 @@
 - [ ] No existing published bytes or IDs modified; withdrawals append-only if applicable.
 - [ ] No source images, receipts, player data or secrets committed.
 - [ ] CI passes and content-review artifact inspected.
+- [ ] Inline image gallery visible in the PR conversation (automatic publisher or native attachments); numbered grids remain in CI artifact.
 - [ ] Owner review required; do not merge automatically.

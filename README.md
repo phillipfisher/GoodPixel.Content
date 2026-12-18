@@ -46,3 +46,5 @@ Automation builds the actual validator from a pinned generator commit, checks pa
 ## Initial state
 
 The infrastructure starts with **zero published puzzle packages**. The empty `puzzles/.gitkeep` is recognized by the generator. Add the first content batch through a reviewed PR.
+
+**Visual review:** successful content PR validation automatically posts a clickable solution gallery in the PR conversation. Full numbered previews and legends remain in the workflow artifact. Images are hosted as attachments when possible, with a review-only Git ref fallback, never on main.

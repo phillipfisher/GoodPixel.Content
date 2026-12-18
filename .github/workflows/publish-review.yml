@@ -1,0 +1,58 @@
+# The validator remains read-only. This separate default-branch workflow only
+# reads data from its successful artifact and posts review images, never executes PR code.
+name: Publish inline review
+on:
+  workflow_run:
+    workflows: ["Validate content"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful Validate content PR run ID (blank = most recent eligible PR)
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-review.yml
+      - .github/scripts/publish-review.py
+
+permissions:
+  actions: read
+  pull-requests: write
+  contents: write # native attachment requires write; fallback may create a review-only ref
+
+concurrency:
+  group: goodpixel-review-${{ github.event.workflow_run.id || inputs.run_id || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ (github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main') && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out trusted publisher
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Test trusted publisher
+        run: python3 -m unittest discover -s .github/scripts -v
+      - name: Install verified attachment-capable GitHub CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 2 \
+            https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_linux_amd64.tar.gz \
+            --output gh-preview.tgz
+          echo '09e70fd99387e52be0194131aafbac111d3404970ccc0a936f77654bba5f691e  gh-preview.tgz' | sha256sum -c
+          tar -xzf gh-preview.tgz
+          echo "$RUNNER_TEMP/gh_2.108.0_linux_amd64/bin" >> "$GITHUB_PATH"
+      - name: Publish review gallery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+          REVIEW_RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id || '' }}
+        run: python3 .github/scripts/publish-review.py
