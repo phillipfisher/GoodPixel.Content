@@ -10,6 +10,7 @@ This is Phillip Fisher's public content repository, not the app or generator sou
 - Use the repo-local skill `goodpixel-content` where supported; otherwise follow the same documents directly.
 
 ## Hard rules
+- Follow the U.S. [seasonal and calendar editorial policy](docs/CONTENT-STANDARDS.md#us-seasonal-and-calendar-editorial-policy). On each production day, plan half timely (current or next 21–28 days, including customary religious holidays) and half evergreen, using actual local dates and respectful, all-ages subjects. Avoid political/ideological controversies, abortion, gun/weapon and hunting themes. Log the daily split and any exceptions; do not change scheduling or publish automatically.
 - Do not handcraft guessed .goodpixel archives or change the format. Use the real generator in phillipfisher/GoodPixel, not a reimplementation. Validate using the real `goodpixel check-content`.
 - Keep packages immutable; no editing/renaming/re-ID of existing official files; no reusing UUIDs. New packages in canonical generator paths only. Do not alter withdrawal history or category configuration except explicitly authorized maintainer changes.
 - Work in a clean local checkout. Store original source images, batch manifests, receipts and reports outside the published tree, preferably outside the checkout or in ignored scratch. Do not commit user photos or secrets. No logos, branded characters, existing game assets or other unlicensed material. Use only rights-cleared all-ages artwork; provenance must be documented. 

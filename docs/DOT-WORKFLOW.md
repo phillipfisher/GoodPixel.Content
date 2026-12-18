@@ -11,6 +11,14 @@
 
 Work in fresh scratch directories with current default branch and unique review branch. Read categories.json and withdrawals. Use the exact CLI described in PUBLISHING.md. Read current generator help/CLI reference if environment differs.
 
+### Plan today's artwork first
+
+Before generating images, read the [U.S. seasonal and calendar editorial policy](CONTENT-STANDARDS.md#us-seasonal-and-calendar-editorial-policy). Check the current U.S. date and upcoming 21–28 days, verifying moving holidays and event dates when needed. Plan approximately half today's images around relevant holidays (including customary religious holidays), seasons and positive cultural events; the other half are evergreen. Use the retail-style lead-in (Christmas focus starts after Thanksgiving). Avoid divisive issues and the excluded subjects listed in the policy. Inspect inventory and pending PRs, keep the target tier/category mix, and use seasonal tags to cross-reference subjects without changing categories.
+
+Keep a short planning list in scratch of date, planned timely/evergreen counts, each timely subject's occasion and its relevant date or season, and verified calendar/event references as applicable. After art and package review, include the daily split, occasions, actual accepted counts, rejected/replaced subjects and any reason the 50/50 target differs in the PR description (or local report if not submitting). Example for a ten-puzzle batch in mid-December: five timely designs (a Nativity scene, Christmas ornaments, a snowy village, a winter animal and New Year's confetti) and five varied evergreen designs. Do not use the example as a fixed daily list.
+
+### Generate and validate
+
 ```bash
 # Run from scratch parent directory with goodpixel function/tool ready.
 goodpixel inventory content/puzzles --recursive --json > inventory.json
@@ -53,7 +61,7 @@ If a newer generator with `submit --attach-previews` and a recent, authenticated
 >
 > Start with an end-to-end trial of five original, family-friendly puzzles (one per difficulty). Use the pinned GoodPixel.Generator CLI to construct and validate genuine .goodpixel files. Inventory the official library, vary the subject and difficulty, check duplicates, visually review actual generated previews, and retain only work that meets the standards. Record source provenance. For a successful trial, propose a regular, non-draft pull request for my approval if I authorize GitHub write access. Never merge or publish directly.
 >
-> After I confirm the first trial is successful, aim to prepare 25 new high-quality candidates per week, with actual target mix approximately 20% Beginner, 25% Easy, 25% Medium, 20% Hard, 10% Expert, adjusted for gaps in the library. Prioritize quality rather than forcing the count. Avoid duplicating pending or published content. Bring the batch to me for review in a regular, non-draft PR, with the actual rendered solution gallery visible inline in the PR (verify the Publish inline review workflow or native attachments). Report accepted/rejected counts, actual tiers/categories, warnings, CI status, and links only when verified.
+> After I confirm the first trial is successful, aim to prepare 25 new high-quality candidates per week, with actual target mix approximately 20% Beginner, 25% Easy, 25% Medium, 20% Hard, 10% Expert, adjusted for gaps in the library. Prioritize quality rather than forcing the count. Avoid duplicating pending or published content. Bring the batch to me for review in a regular, non-draft PR, with the actual rendered solution gallery visible inline in the PR (verify the Publish inline review workflow or native attachments). For each production day, check the U.S. calendar and follow the seasonal and calendar editorial policy in CONTENT-STANDARDS.md: roughly half of the new images should anticipate or celebrate relevant holidays, seasons and family-friendly events over the next 21–28 days, with the other half evergreen. Include customary religious holidays; avoid divisive topics and prohibited subjects. Report planned and accepted timely/evergreen counts, relevant occasions, any quota exceptions, accepted/rejected counts, actual tiers/categories, warnings, CI status, and links only when verified.
 >
 > Do not generate copyrighted character art, upload private images, create another server, expose credentials, incur extra paid API costs, or claim success for missing tools/failed validation. If image generation, the generator, or GitHub write permission is unavailable, complete whatever safe work is possible and tell me the blocker.
 

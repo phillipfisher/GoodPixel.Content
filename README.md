@@ -28,7 +28,7 @@ Each .goodpixel file is a ZIP containing exactly `manifest.json`, `puzzle.json` 
 ## Get started
 
 - [Publishing and setup](docs/PUBLISHING.md): install/build the exact generator, check the content repository, manage withdrawals and review a PR.
-- [Content standards](docs/CONTENT-STANDARDS.md): artwork quality, family suitability, approval and provenance.
+- [Content standards](docs/CONTENT-STANDARDS.md): artwork quality, family suitability, U.S. seasonal/calendar planning (50% timely, 50% evergreen), approval and provenance.
 - [Dot / ChatGPT workflow](docs/DOT-WORKFLOW.md): one-time setup, recurring prompt, commands, and honest handling of limitations.
 - [Repository agent instructions](AGENTS.md) and [repo-local skill](.agents/skills/goodpixel-content/SKILL.md).
 - [Generator CLI reference](https://github.com/phillipfisher/GoodPixel/blob/a53354c98f1ea81f9cd6faf3101c8a032c6ee227/docs/generator/README.md).

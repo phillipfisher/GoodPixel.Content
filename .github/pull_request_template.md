@@ -2,6 +2,10 @@
 - Batch date:
 - Actual packages added:
 - Category / actual difficulty distribution:
+- U.S. production date(s) and calendar look-ahead:
+- Planned and accepted timely / evergreen counts by production day:
+- Relevant holidays, seasons or events (dates or source references where needed):
+- Any deviation from the 50/50 target and reason:
 - Intended changes to categories or withdrawals (owner approval required, if applicable):
 
 ## Per-puzzle provenance and review
@@ -14,6 +18,7 @@
 - [ ] Duplicate checks run against current/pending content; any intentional variants explained.
 - [ ] Every actual solution and numbered preview visually reviewed.
 - [ ] Art is original/rights-cleared, suitable for all ages; no private images or third-party characters/logos.
+- [ ] Daily seasonal/evergreen mix and all themes reviewed against the U.S. calendar editorial policy; excluded divisive subjects omitted.
 - [ ] No existing published bytes or IDs modified; withdrawals append-only if applicable.
 - [ ] No source images, receipts, player data or secrets committed.
 - [ ] CI passes and content-review artifact inspected.
