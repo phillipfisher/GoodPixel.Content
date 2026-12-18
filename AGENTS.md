@@ -1,6 +1,6 @@
 # GoodPixel.Content — instructions for coding and content agents
 
-This is Phillip Fisher's public content repository, not the app or generator source. The only intended publishing channel is the `main` branch. Default responsibility: create new original, beautiful, family-friendly Good Pixel color-by-number puzzles using the verified generator, and propose them through draft PRs. Never auto-merge or publish without the owner's approval.
+This is Phillip Fisher's public content repository, not the app or generator source. The only intended publishing channel is the `main` branch. Default responsibility: create new original, beautiful, family-friendly Good Pixel color-by-number puzzles using the verified generator, and propose them through regular, non-draft PRs. Never auto-merge or publish without the owner's approval.
 
 ## Read before doing work
 - [docs/DOT-WORKFLOW.md](docs/DOT-WORKFLOW.md) for complete batch workflow.
@@ -16,6 +16,7 @@ This is Phillip Fisher's public content repository, not the app or generator sou
 - If image generation is unavailable, do not invent images, silently substitute unrelated downloaded art or claim generation. Use only authorized supplied assets or report a blocker. If Codex environment cannot build the generator, report actual issue and do not publish.
 - Run inventory, generation, validation, duplicate review, inspect previews, dry-run stage, real stage, then check full repository. Treat errors as blocking and check warnings. Stage only candidates accepted after visual review. Never suppress validation or change workflow rules to make a content PR pass.
 - `goodpixel submit` is only for an explicitly authorized review PR, not authorization to merge. Do not bypass review. No server or MCP, no tokens in files/logs, do not request wallet keys. Never write to unrelated repositories.
+- Open regular, non-draft PRs. If an older tool opens a draft, mark it ready for review yourself once local validation and visual review have passed; never ask the owner to perform this extra step. Verify the PR is open, non-draft and unmerged.
 - A content PR is ready for owner review only after its actual solution gallery is visible inline in the PR description or comment. The separate Publish inline review workflow automatically handles this; limit batches to 50 puzzles, use content/ branches, and never commit preview images to the content PR. Inspect the validation artifact and gallery status. No additional hosting or credentials are needed.
 - Use truthful reports: generated/accepted/rejected, difficulty/category counts computed by tool, known warnings, actual CI and PR status/URL; never fabricate output or claim published until merge verified.
 - This repository-local instruction file does not itself grant permissions, connect tools, schedule tasks or configure Dot. Respect the owner's explicit task scope and platform authorization.

@@ -31,13 +31,13 @@ Each .goodpixel file is a ZIP containing exactly `manifest.json`, `puzzle.json` 
 - [Content standards](docs/CONTENT-STANDARDS.md): artwork quality, family suitability, approval and provenance.
 - [Dot / ChatGPT workflow](docs/DOT-WORKFLOW.md): one-time setup, recurring prompt, commands, and honest handling of limitations.
 - [Repository agent instructions](AGENTS.md) and [repo-local skill](.agents/skills/goodpixel-content/SKILL.md).
-- [Generator CLI reference](https://github.com/phillipfisher/GoodPixel/blob/2cc5b0839a493dd1440952bd6bc9000785233b72/docs/generator/README.md).
+- [Generator CLI reference](https://github.com/phillipfisher/GoodPixel/blob/a53354c98f1ea81f9cd6faf3101c8a032c6ee227/docs/generator/README.md).
 
 ## Publishing rules
 
 1. Generate candidates with GoodPixel.Generator, using original or rights-cleared source artwork.
 2. Validate, compare duplicates, review each actual solution and numbered preview.
-3. Stage with the generator and open a draft PR. **Do not auto-merge.**
+3. Stage with the generator and open a regular, non-draft PR. **Do not auto-merge.**
 4. Review the GitHub Actions `content-review` artifact and provenance, then merge only with the owner's explicit approval.
 5. Never modify, rename or replace a published package. Corrections have a new UUID; use `withdrawn.json` to retire/revoke/reinstate old content. Deletion is not a notice.
 
