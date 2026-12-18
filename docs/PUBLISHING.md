@@ -23,7 +23,7 @@ Run the function from the scratch parent directory; in PowerShell use `dotnet <a
 
 ## Content contract
 
-`puzzles/<category-key>/<title-slug>--<uuid>.goodpixel` (lowercase slug and UUID). Use `goodpixel stage` to determine names. Actual package paths: `manifest.json`, `puzzle.json`, `images/original.png`. Source data stays outside packages. No remote master catalog. Game integration should read Git Trees/withdrawn.json at one immutable commit and download exact package bytes from that commit. The repository identity is `phillipfisher/GoodPixel.Content`, branch `main`. The app must independently validate bytes, enforce immutable ID and quota behavior and never send player data. The previous Arweave implementation is not modified by this setup. See [app integration handoff](https://github.com/phillipfisher/GoodPixel/blob/2cc5b0839a493dd1440952bd6bc9000785233b72/docs/generator/APP-INTEGRATION.md) (use actual reader constants if the prose mentions older package paths).
+`puzzles/<category-key>/<title-slug>--<uuid>.goodpixel` (lowercase slug and UUID). Use `goodpixel stage` to determine names. Actual package paths: `manifest.json`, `puzzle.json`, `images/original.png`. Source data stays outside packages. No remote master catalog. Game integration should read Git Trees/withdrawn.json at one immutable commit and download exact package bytes from that commit. The repository identity is `phillipfisher/GoodPixel.Content`, branch `main`. The app must independently validate bytes, enforce immutable ID and quota behavior and never send player data. See the app's [content delivery documentation](https://github.com/phillipfisher/GoodPixel/blob/main/docs/04-content.md).
 
 ## Validation and PRs
 
