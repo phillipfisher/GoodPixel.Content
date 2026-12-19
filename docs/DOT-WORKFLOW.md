@@ -17,13 +17,17 @@ Before generating images, read the [U.S. seasonal and calendar editorial policy]
 
 Keep a short planning list in scratch of date, planned timely/evergreen counts, each timely subject's occasion and its relevant date or season, and verified calendar/event references as applicable. After art and package review, include the daily split, occasions, actual accepted counts, rejected/replaced subjects and any reason the 50/50 target differs in the PR description (or local report if not submitting). Example for a ten-puzzle batch in mid-December: five timely designs (a Nativity scene, Christmas ornaments, a snowy village, a winter animal and New Year's confetti) and five varied evergreen designs. Do not use the example as a fixed daily list.
 
+### Classic Art sourcing
+
+For `Art`, follow the dedicated [classic public-domain masterpieces policy](CONTENT-STANDARDS.md#art--classic-public-domain-masterpieces). Source real historical artworks from museum/collection open-access records, verify the work and digital reproduction rights, and reject unsuitable originals rather than cropping or censoring them. Document title, artist/life dates, artwork date, source page and image URL, rights evidence, actual difficulty and visual/suitability review. Use no Beginner unless the work stays unmistakable at that grid size. Prefer Medium, Hard and Expert; Easy only when proven recognizable. A special owner-requested Art batch may override seasonal and tier targets. Review every solution against the original. Keep rights-cleared source downloads in scratch and use the pinned CLI.
+
 ### Generate and validate
 
 ```bash
 # Run from scratch parent directory with goodpixel function/tool ready.
 goodpixel inventory content/puzzles --recursive --json > inventory.json
 
-# Generate ORIGINAL source artwork separately, and write batch.json with source paths,
+# Generate ORIGINAL source artwork separately (or verified public-domain Art reproductions), and write batch.json with source paths,
 # name, category, tags, difficulty/custom dimensions, and notes for provenance.
 # docs/batch.example.json is an illustrative template, NOT runnable inputs.
 goodpixel batch batch.json --output-dir staged --preview-dir review --json --non-interactive > batch-report.json
@@ -63,6 +67,6 @@ If a newer generator with `submit --attach-previews` and a recent, authenticated
 >
 > After I confirm the first trial is successful, aim to prepare 25 new high-quality candidates per week, with actual target mix approximately 20% Beginner, 25% Easy, 25% Medium, 20% Hard, 10% Expert, adjusted for gaps in the library. Prioritize quality rather than forcing the count. Avoid duplicating pending or published content. Bring the batch to me for review in a regular, non-draft PR, with the actual rendered solution gallery visible inline in the PR (verify the Publish inline review workflow or native attachments). For each production day, check the U.S. calendar and follow the seasonal and calendar editorial policy in CONTENT-STANDARDS.md: roughly half of the new images should anticipate or celebrate relevant holidays, seasons and family-friendly events over the next 21–28 days, with the other half evergreen. Include customary religious holidays; avoid divisive topics and prohibited subjects. Report planned and accepted timely/evergreen counts, relevant occasions, any quota exceptions, accepted/rejected counts, actual tiers/categories, warnings, CI status, and links only when verified.
 >
-> Do not generate copyrighted character art, upload private images, create another server, expose credentials, incur extra paid API costs, or claim success for missing tools/failed validation. If image generation, the generator, or GitHub write permission is unavailable, complete whatever safe work is possible and tell me the blocker.
+> For Art, obey the dedicated public-domain masterpiece sourcing, suitability, and recognizability rules; never include nudity or an excluded theme merely because a work is famous. Do not generate copyrighted character art, upload private images, create another server, expose credentials, incur extra paid API costs, or claim success for missing tools/failed validation. If image generation, the generator, or GitHub write permission is unavailable, complete whatever safe work is possible and tell me the blocker.
 
 The cadence, batch size and actual authorization are owner decisions. This prompt does not activate a schedule or grant permissions by itself.
