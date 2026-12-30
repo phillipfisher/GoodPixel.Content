@@ -25,6 +25,12 @@ Run the function from the scratch parent directory; in PowerShell use `dotnet <a
 
 `puzzles/<category-key>/<title-slug>--<uuid>.goodpixel` (lowercase slug and UUID). Use `goodpixel stage` to determine names. Actual package paths: `manifest.json`, `puzzle.json`, `images/original.png`. Source data stays outside packages. No remote master catalog. Game integration should read Git Trees/withdrawn.json at one immutable commit and download exact package bytes from that commit. The repository identity is `phillipfisher/GoodPixel.Content`, branch `main`. The app must independently validate bytes, enforce immutable ID and quota behavior and never send player data. See the app's [content delivery documentation](https://github.com/phillipfisher/GoodPixel/blob/main/docs/04-content.md).
 
+## Patterns source processing
+
+`Patterns` is an allowed category; use the exact name and let `goodpixel stage` derive the canonical `puzzles/patterns/` path. The app discovers categories from published package metadata, so new categories do not require a mobile app schema change. See [original geometric designs](CONTENT-STANDARDS.md#patterns--original-geometric-designs) and the [procedural workflow](DOT-WORKFLOW.md#original-geometric-patterns).
+
+Create an original, native-resolution geometric PNG in scratch before packaging. In a batch job use `mode: "pixel-art"`, `fit: "contain"`, `dither: "none"` with either a matching difficulty preset or all of `width`, `height` and `colors`. The latter should match the intended grid and cover the distinct source colors. Use the pinned generator unchanged; its actual computed difficulty and package preview are authoritative. Never handcraft packages, bypass the review PR or commit source PNGs.
+
 ## Validation and PRs
 
 ```bash

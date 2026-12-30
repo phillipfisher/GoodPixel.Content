@@ -4,7 +4,7 @@
 
 1. Give Dot access to the authorized GitHub repository and a Codex cloud environment with .NET SDK, Git, and access to the generator source. Do not assume access merely because the files exist; verify it.
 2. Point Dot at this repository and AGENTS.md. Codex can also use the repository-local skill `goodpixel-content` when repo-local skills are supported. For a ChatGPT/Dot surface where the skill is not automatically loaded, explicitly tell the agent to read these docs. No separate installed skill or MCP server is required.
-3. Follow [PUBLISHING.md](PUBLISHING.md) to build the pinned real CLI. Verify `goodpixel --version` and run the content check. Test image-generation access and ability to materialize its output in the task's workspace. If image generation is unavailable, request rights-cleared source art or use an authorized separate task; never fake it.
+3. Follow [PUBLISHING.md](PUBLISHING.md) to build the pinned real CLI. Verify `goodpixel --version` and run the content check. Test image-generation access and ability to materialize its output in the task's workspace. If image generation is unavailable, original procedural source creation is permitted for Patterns; for other categories request rights-cleared source art or use an authorized separate task; never fake it.
 4. First run: five candidates (one per difficulty) to prove end-to-end generation, visual review, staging, and optional regular PR. After successful review, an ongoing assignment can use a suggested 25 candidates per week. No recurring task is created just by this file.
 
 ## Repeatable workflow
@@ -21,13 +21,29 @@ Keep a short planning list in scratch of date, planned timely/evergreen counts, 
 
 For `Art`, follow the dedicated [classic public-domain masterpieces policy](CONTENT-STANDARDS.md#art--classic-public-domain-masterpieces). Source real historical artworks from museum/collection open-access records, verify the work and digital reproduction rights, and reject unsuitable originals rather than cropping or censoring them. Document title, artist/life dates, artwork date, source page and image URL, rights evidence, actual difficulty and visual/suitability review. Use no Beginner unless the work stays unmistakable at that grid size. Prefer Medium, Hard and Expert; Easy only when proven recognizable. A special owner-requested Art batch may override seasonal and tier targets. Review every solution against the original. Keep rights-cleared source downloads in scratch and use the pinned CLI.
 
+### Original geometric Patterns
+
+For `Patterns`, follow the dedicated [original geometric designs policy](CONTENT-STANDARDS.md#patterns--original-geometric-designs). Procedural artwork is preferred and does not require access to an image-generation model: write a small deterministic script in scratch to draw or combine original hard-edged shapes, establish a palette, then mirror, rotate or repeat the shapes on the exact target grid. Use flat opaque RGB PNG output, with no representational scenes, text, gradients, glitter, dither or antialiasing. Check source dimensions and distinct color count before invoking the CLI. Record the algorithm/script version, seed if randomized, design provenance and intended grid/palette in job notes or PR provenance. Use multiple genuinely different motifs, not bulk recolors of one design.
+
+For example, for a native 128×128 mosaic containing 13 distinct colors (replace the source path and provenance with actual values):
+
+```bash
+goodpixel generate ./art/original-mosaic.png --name "Jewel Mosaic" --category Patterns \
+  --tags geometric,mosaic,symmetrical --width 128 --height 128 --colors 13 \
+  --mode pixel-art --fit contain --dither none --output-dir ./staged --preview-dir ./review --json
+```
+
+Alternatively use the matching difficulty preset (e.g. `--difficulty hard`) **instead of** custom dimensions/colors. A custom target is especially useful for exact palette preservation; never combine it with a difficulty preset. The batch equivalent is illustrated in [batch.example.json](batch.example.json). Use the batch/receipt workflow below for production runs.
+
+Review the actual solution against the source at native scale and enlarged, and inspect the numbered preview and palette legend. Ensure accurate grid, distinct colors, symmetry/repeat alignment, no unexpected artifacts, and no near-duplicate motif elsewhere in the library or pending batches. Include Patterns when category coverage needs it; use the regular timely/evergreen plan unless the owner requested a special collection.
+
 ### Generate and validate
 
 ```bash
 # Run from scratch parent directory with goodpixel function/tool ready.
 goodpixel inventory content/puzzles --recursive --json > inventory.json
 
-# Generate ORIGINAL source artwork separately (or verified public-domain Art reproductions), and write batch.json with source paths,
+# Generate ORIGINAL source artwork separately (including procedural geometric Patterns, or verified public-domain Art reproductions), and write batch.json with source paths,
 # name, category, tags, difficulty/custom dimensions, and notes for provenance.
 # docs/batch.example.json is an illustrative template, NOT runnable inputs.
 goodpixel batch batch.json --output-dir staged --preview-dir review --json --non-interactive > batch-report.json
@@ -67,6 +83,8 @@ If a newer generator with `submit --attach-previews` and a recent, authenticated
 >
 > After I confirm the first trial is successful, aim to prepare 25 new high-quality candidates per week, with actual target mix approximately 20% Beginner, 25% Easy, 25% Medium, 20% Hard, 10% Expert, adjusted for gaps in the library. Prioritize quality rather than forcing the count. Avoid duplicating pending or published content. Bring the batch to me for review in a regular, non-draft PR, with the actual rendered solution gallery visible inline in the PR (verify the Publish inline review workflow or native attachments). For each production day, check the U.S. calendar and follow the seasonal and calendar editorial policy in CONTENT-STANDARDS.md: roughly half of the new images should anticipate or celebrate relevant holidays, seasons and family-friendly events over the next 21–28 days, with the other half evergreen. Include customary religious holidays; avoid divisive topics and prohibited subjects. Report planned and accepted timely/evergreen counts, relevant occasions, any quota exceptions, accepted/rejected counts, actual tiers/categories, warnings, CI status, and links only when verified.
 >
-> For Art, obey the dedicated public-domain masterpiece sourcing, suitability, and recognizability rules; never include nudity or an excluded theme merely because a work is famous. Do not generate copyrighted character art, upload private images, create another server, expose credentials, incur extra paid API costs, or claim success for missing tools/failed validation. If image generation, the generator, or GitHub write permission is unavailable, complete whatever safe work is possible and tell me the blocker.
+> For Patterns, prefer original procedural PNGs drawn at the intended pixel grid; use pure geometric mosaics, mandalas, tessellations or tile designs, not literal objects or scenes. Follow the dedicated Patterns policy in CONTENT-STANDARDS.md, record the source method and inspect actual package previews for faithful flat-color geometry. Use the pinned generator for all packages and avoid recolors of the same composition.
+>
+> For Art, obey the dedicated public-domain masterpiece sourcing, suitability, and recognizability rules; never include nudity or an excluded theme merely because a work is famous. Do not generate copyrighted character art, upload private images, create another server, expose credentials, incur extra paid API costs, or claim success for missing tools/failed validation. If image generation is unavailable, original procedural Patterns source art remains allowed; if the required source-art or packaging tools, or GitHub write permission, are unavailable, complete whatever safe work is possible and tell me the blocker.
 
 The cadence, batch size and actual authorization are owner decisions. This prompt does not activate a schedule or grant permissions by itself.

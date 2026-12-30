@@ -28,6 +28,23 @@
       ],
       "difficulty": "expert",
       "notes": "EXAMPLE ONLY: replace with actual original artwork and provenance before running."
+    },
+    {
+      "source": "art/original-geometric-mosaic.png",
+      "name": "Jewel Mosaic",
+      "category": "Patterns",
+      "tags": [
+        "geometric",
+        "mosaic",
+        "symmetrical"
+      ],
+      "width": 128,
+      "height": 128,
+      "colors": 13,
+      "mode": "pixel-art",
+      "fit": "contain",
+      "dither": "none",
+      "notes": "EXAMPLE ONLY: replace source, dimensions, palette limit and notes with actual native-grid original procedural PNG and documented method/provenance."
     }
   ]
 }
